@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Crypton Printer Tool logosu: sekizgen çerçeve içinde yazıcı, çıkan kâğıtta köşeli C. Antrasit zemin, asit yeşili vurgu. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="28" fill="#1C1D1F"/>
+  <path fill="#A6FF00" fill-rule="evenodd"
+        d="M100 36 H156 L220 100 V156 L156 220 H100 L36 156 V100 Z
+           M107 54 L54 107 V149 L107 202 H149 L202 149 V107 L149 54 Z"/>
+  <rect x="100" y="72" width="56" height="32" fill="#E4E6EA"/>
+  <path fill="#A6FF00" d="M86 100 H170 L180 110 V156 H76 V110 Z"/>
+  <rect x="92" y="132" width="72" height="8" fill="#1C1D1F"/>
+  <rect x="158" y="112" width="10" height="10" fill="#1C1D1F"/>
+  <rect x="100" y="136" width="56" height="52" fill="#E4E6EA"/>
+  <path fill="#1C1D1F" d="M144 150 H120 L112 158 V170 L120 178 H144 V170 H124 L120 166 V162 L124 158 H144 Z"/>
+</svg>

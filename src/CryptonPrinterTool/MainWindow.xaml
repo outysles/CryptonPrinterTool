@@ -1,0 +1,148 @@
+﻿<Window x:Class="Crypton.PrinterTool.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:Crypton.PrinterTool.Core;assembly=Crypton.PrinterTool.Core"
+        Title="Crypton Printer Tool"
+        Style="{StaticResource CryptonWindow}"
+        Icon="pack://application:,,,/Assets/app.ico"
+        Width="1120" Height="760" MinWidth="980" MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Üst çubuk -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource Bg1}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="14,8">
+            <DockPanel LastChildFill="False">
+                <Image Source="{StaticResource LogoImage}" Width="28" Height="28" DockPanel.Dock="Left"/>
+                <TextBlock Text="CRYPTON" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Margin="10,0,0,0" DockPanel.Dock="Left"/>
+                <TextBlock Text="PRINTER TOOL" Foreground="{StaticResource TextDim}" FontSize="11" VerticalAlignment="Center" Margin="8,2,0,0" DockPanel.Dock="Left"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Margin="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Klasör -->
+            <Border Style="{StaticResource Panel}" IsEnabled="{Binding Idle}">
+                <StackPanel>
+                    <TextBlock Text="Klasör" Style="{StaticResource Caption}"/>
+                    <DockPanel Margin="0,8,0,0">
+                        <Button DockPanel.Dock="Right" Command="{Binding Browse}" Margin="8,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE838;" Style="{StaticResource Icon}" Margin="0,0,8,0"/>
+                                <TextBlock Text="Gözat"/>
+                            </StackPanel>
+                        </Button>
+                        <TextBox Text="{Binding Folder, UpdateSourceTrigger=LostFocus}" VerticalContentAlignment="Center"
+                                 AutomationProperties.Name="Klasör yolu"/>
+                    </DockPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="&#xE8A5;" Style="{StaticResource Icon}" Foreground="{StaticResource Accent}" FontSize="12" Margin="0,0,8,0"/>
+                        <TextBlock Text="{Binding FileCount}" Foreground="{StaticResource TextDim}" AutomationProperties.AutomationId="FileCount"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Row="1" Margin="0,12,0,0" IsEnabled="{Binding Idle}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Yazıcı ve kopya -->
+                <Border Style="{StaticResource Panel}">
+                    <StackPanel>
+                        <TextBlock Text="Yazıcı ve kopya" Style="{StaticResource Caption}"/>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Yazıcı" Style="{StaticResource Label}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding Printers}" SelectedItem="{Binding SelectedPrinter}"
+                                          DisplayMemberPath="Display" AutomationProperties.Name="Yazıcı"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0" Width="90">
+                                <TextBlock Text="Kopya" Style="{StaticResource Label}" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding CopyOptions}" SelectedItem="{Binding Copies}" AutomationProperties.Name="Kopya"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Sayfalar -->
+                <Border Grid.Column="2" Style="{StaticResource Panel}">
+                    <StackPanel>
+                        <TextBlock Text="Sayfalar" Style="{StaticResource Caption}"/>
+                        <WrapPanel Margin="0,8,0,0">
+                            <RadioButton Content="Tüm Sayfalar" Margin="0,4,20,4" GroupName="pages"
+                                         IsChecked="{Binding PageMode, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static core:PageMode.All}}"/>
+                            <RadioButton Content="Yalnızca 1. Sayfa" Margin="0,4,20,4" GroupName="pages"
+                                         IsChecked="{Binding PageMode, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static core:PageMode.First}}"/>
+                            <RadioButton Content="Aralık" Margin="0,4,20,4" GroupName="pages"
+                                         IsChecked="{Binding PageMode, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static core:PageMode.Range}}"/>
+                        </WrapPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0" IsEnabled="{Binding IsRange}">
+                            <TextBlock Text="Başlangıç" VerticalAlignment="Center" Foreground="{StaticResource TextDim}" Margin="0,0,8,0"/>
+                            <TextBox Width="64" Text="{Binding FromText, UpdateSourceTrigger=PropertyChanged}" MaxLength="3"
+                                     HorizontalContentAlignment="Center" AutomationProperties.Name="Başlangıç sayfası"/>
+                            <TextBlock Text="Bitiş" VerticalAlignment="Center" Foreground="{StaticResource TextDim}" Margin="16,0,8,0"/>
+                            <TextBox Width="64" Text="{Binding ToText, UpdateSourceTrigger=PropertyChanged}" MaxLength="3"
+                                     HorizontalContentAlignment="Center" AutomationProperties.Name="Bitiş sayfası"/>
+                            <TextBlock Text="(1 - 500)" VerticalAlignment="Center" Foreground="{StaticResource TextFaint}" Margin="10,0,0,0"/>
+                        </StackPanel>
+                        <CheckBox Content="Excel sayfalarını tek A4 sayfaya sığdır" Margin="0,10,0,0"
+                                  IsChecked="{Binding Fit}" IsEnabled="{Binding FitEnabled}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Eylemler -->
+            <DockPanel Grid.Row="2" Margin="0,14,0,0" LastChildFill="False">
+                <Button Style="{StaticResource AccentButton}" Command="{Binding PrintAll}" DockPanel.Dock="Left">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE749;" Style="{StaticResource Icon}" Margin="0,0,8,0"/>
+                        <TextBlock Text="Tümünü Yazdır"/>
+                    </StackPanel>
+                </Button>
+                <Button Content="İlk Dosyayı Dene" Command="{Binding TryOne}" DockPanel.Dock="Left"/>
+                <Button Content="Hatalıları Tekrar Yazdır" Command="{Binding RetryFailed}" DockPanel.Dock="Left"/>
+                <Button Style="{StaticResource DangerButton}" Command="{Binding Stop}" DockPanel.Dock="Right" Margin="0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE71A;" Style="{StaticResource Icon}" Margin="0,0,8,0"/>
+                        <TextBlock Text="Durdur"/>
+                    </StackPanel>
+                </Button>
+            </DockPanel>
+
+            <!-- İlerleme ve durum -->
+            <StackPanel Grid.Row="3" Margin="0,14,0,0">
+                <ProgressBar Minimum="0" Maximum="{Binding ProgressMax, Mode=OneWay}" Value="{Binding Progress, Mode=OneWay}" Height="6"/>
+                <TextBlock Text="{Binding Status}" Style="{StaticResource Hint}" Margin="0,8,0,0" AutomationProperties.AutomationId="Status"/>
+            </StackPanel>
+
+            <!-- Günlük -->
+            <Border Grid.Row="4" Style="{StaticResource Card}" Background="{StaticResource Bg1}" Margin="0,10,0,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Günlük" Style="{StaticResource Caption}" Margin="12,10,12,4"/>
+                    <TextBox x:Name="LogBox" Text="{Binding LogText, Mode=OneWay}" IsReadOnly="True" TextWrapping="NoWrap"
+                             FontFamily="{StaticResource Mono}" FontSize="12" Background="Transparent" BorderThickness="0"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                             TextChanged="LogBox_TextChanged" AutomationProperties.Name="Günlük">
+                        <TextBox.Template>
+                            <ControlTemplate TargetType="TextBox">
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="8,0,8,8"/>
+                            </ControlTemplate>
+                        </TextBox.Template>
+                    </TextBox>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+.vs/
+*.user
+TestResults/
+gunluk-*.txt
+ayar.json

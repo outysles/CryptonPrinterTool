@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Crypton.PrinterTool.Core/Crypton.PrinterTool.Core.csproj" />
+    <Project Path="src/CryptonPrinterTool/CryptonPrinterTool.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Crypton.PrinterTool.Tests/Crypton.PrinterTool.Tests.csproj" />
+  </Folder>
+</Solution>
