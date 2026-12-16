@@ -1,4 +1,4 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:svc="clr-namespace:Crypton.PrinterTool.App.Services">
 
@@ -872,20 +872,7 @@
     </Style>
 
     <!-- Logo: sekizgen çerçeve içinde yazıcı; çıkan kâğıtta köşeli C -->
-    <DrawingImage x:Key="LogoImage">
-        <DrawingImage.Drawing>
-            <DrawingGroup>
-                <GeometryDrawing Brush="#1C1D1F" Geometry="M28,0 H228 A28,28 0 0 1 256,28 V228 A28,28 0 0 1 228,256 H28 A28,28 0 0 1 0,228 V28 A28,28 0 0 1 28,0 Z"/>
-                <GeometryDrawing Brush="#A6FF00" Geometry="F0 M100 36 H156 L220 100 V156 L156 220 H100 L36 156 V100 Z M107 54 L54 107 V149 L107 202 H149 L202 149 V107 L149 54 Z"/>
-                <GeometryDrawing Brush="#E4E6EA" Geometry="M100,72 H156 V104 H100 Z"/>
-                <GeometryDrawing Brush="#A6FF00" Geometry="M86 100 H170 L180 110 V156 H76 V110 Z"/>
-                <GeometryDrawing Brush="#1C1D1F" Geometry="M92,132 H164 V140 H92 Z"/>
-                <GeometryDrawing Brush="#1C1D1F" Geometry="M158,112 H168 V122 H158 Z"/>
-                <GeometryDrawing Brush="#E4E6EA" Geometry="M100,136 H156 V188 H100 Z"/>
-                <GeometryDrawing Brush="#1C1D1F" Geometry="M144 150 H120 L112 158 V170 L120 178 H144 V170 H124 L120 166 V162 L124 158 H144 Z"/>
-            </DrawingGroup>
-        </DrawingImage.Drawing>
-    </DrawingImage>
+    <BitmapImage x:Key="LogoImage" UriSource="pack://application:,,,/Assets/logo.png"/>
 
     <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     <svc:InverseBoolConverter x:Key="InverseBool"/>
